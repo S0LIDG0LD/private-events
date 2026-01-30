@@ -1,0 +1,32 @@
+<div class="user-profile">
+  <h1>User Profile: <%= @user.email %></h1>
+
+  <hr>
+
+  <h3>Events I'm Attending</h3>
+  <% if @attended_events.any? %>
+    <ul>
+      <% @attended_events.each do |event| %>
+        <li>
+          <%= link_to event.name, event_path(event) %> 
+          (Hosted by: <%= event.creator.email %>)
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Not attending any events yet.</p>
+  <% end %>
+
+  <hr>
+
+  <h3>Events I Created</h3>
+  <% if @created_events.any? %>
+    <ul>
+      <% @created_events.each do |event| %>
+        <li><%= link_to event.name, event_path(event) %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No event created yet.</p>
+  <% end %>
+</div>
