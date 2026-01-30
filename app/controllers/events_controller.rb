@@ -1,5 +1,5 @@
 class EventsController < ApplicationController
-  before_action :authenticate_user! # This forces a redirect to login if not signed in
+  before_action :authenticate_user!, only: %i[ show edit update destroy ] # This forces a redirect to login if not signed in
   before_action :set_event, only: %i[ show edit update destroy ]
 
   # GET /events or /events.json
