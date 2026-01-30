@@ -1,6 +1,4 @@
-<p style="color: green"><%= notice %></p>
-
-<h1>Events created by <%= @current_user.email %></h1>
+<h3>Events created by <%= @event.creator.email %></h3>
 
 <div id="events">
   
@@ -33,22 +31,12 @@
 
 <div>
   <br>
-  <br>
-  <br>
-  <br>
-  <br>
   
   <%= link_to "Back to events", events_path %>
 </div>
 <br>
 
-
 <div>
-
-  <br>
-  <br>
-  <br>
-  <br>
   <br>
 
   <%= button_to "Destroy this event", @event, method: :delete %>

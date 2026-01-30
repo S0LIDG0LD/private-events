@@ -1,31 +1,57 @@
 <div class="user-profile">
   <h1>User Profile: <%= @user.email %></h1>
 
+  <div>
+    <br>
+    
+
+    <%= link_to "Create new event", new_event_path %>
+  </div>
+
   <hr>
 
   <h3>Events I'm Attending</h3>
-  <% if @attended_events.any? %>
-    <ul>
-      <% @attended_events.each do |event| %>
-        <li>
-          <%= link_to event.name, event_path(event) %> 
-          (Hosted by: <%= event.creator.email %>)
-        </li>
-      <% end %>
-    </ul>
+  <%# Filter events where the date is in the future %>
+  <% upcoming = @attended_events.select { |event| event.date >= Time.now } %>
+  
+  <% if upcoming.any? %>
+  <div id="upcoming-events">
+    <% upcoming.sort_by(&:date).each do |event| %>
+      <%= render event %>
+      <p><%= link_to "Show this event", event %></p>
+    <% end %>
+  </div>
   <% else %>
     <p>Not attending any events yet.</p>
   <% end %>
 
   <hr>
 
+  <h2>Events attended in the past</h2>
+  <%# Filter events where the date has already passed %>
+  <% past = @attended_events.select { |event| event.date < Time.now } %>
+
+  <% if past.any? %>
+    <div id="past-events" style="opacity: 0.6;">
+      <% past.sort_by(&:date).reverse_each do |event| %>
+        <%= render event %>
+        <p><%= link_to "Show this event", event %></p>
+      <% end %>
+    </div>
+  <% else %>
+    <p>No past events attended.</p>
+  <% end %>
+
+  <hr>
+
   <h3>Events I Created</h3>
   <% if @created_events.any? %>
-    <ul>
-      <% @created_events.each do |event| %>
-        <li><%= link_to event.name, event_path(event) %></li>
+    <div id="created-events">
+      <% @created_events.sort_by(&:date).reverse_each do |event| %>
+        <%= render event %>
+        <p><%= link_to "Show this event", event %></p>
       <% end %>
-    </ul>
+    </div>    
   <% else %>
     <p>No event created yet.</p>
   <% end %>

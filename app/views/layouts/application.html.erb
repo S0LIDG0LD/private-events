@@ -24,9 +24,6 @@
   </head>
 
   <body>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
-
     <header style="padding: 10px; background: #f8f9fa; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center;">
       <div>
         <%= button_to "Private Events", events_path, method: :get %>
@@ -45,6 +42,15 @@
         <% end %>
       </div>
     </header>
+
+    <div id="flash-messages" style="text-align: center;">
+      <% if notice %>
+        <p class="notice" style="background: #d1ecf1; color: #0c5460; padding: 10px; margin: 0;"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="alert" style="background: #f8d7da; color: #721c24; padding: 10px; margin: 0;"><%= alert %></p>
+      <% end %>
+    </div>
       
     <%= yield %>
   </body>
