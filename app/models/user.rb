@@ -6,5 +6,5 @@ class User < ApplicationRecord
 
   has_many :events, foreign_key: "creator_id", class_name: "Event", dependent: :destroy
   has_many :attendances, foreign_key: "attendee_id", class_name: "Attendance", dependent: :destroy
-  has_many :attended_event, through: attendances, foreign_key: "attended_event_id", class_name: "Event", dependent: :destroy
+  has_many :attended_event, through: :attendances, foreign_key: "attended_event_id", class_name: "Event", dependent: :destroy
 end

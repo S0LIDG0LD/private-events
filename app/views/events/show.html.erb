@@ -8,6 +8,17 @@
     
 
 </div>
+<br>
+
+<% if @event.attendees.include?(current_user) %>
+  <div class="status-badge">
+    <span>✅ You are on the guest list!</span>
+  </div>
+<% else %>
+  <%= button_to "Attend this event", event_attendances_path(@event), 
+                params: { attendance: { attendee_id: current_user.id } }, 
+                method: :post %>
+<% end %>
 
 
 <div>
