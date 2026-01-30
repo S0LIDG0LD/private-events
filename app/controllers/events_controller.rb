@@ -1,4 +1,5 @@
 class EventsController < ApplicationController
+  before_action :authenticate_user! # This forces a redirect to login if not signed in
   before_action :set_event, only: %i[ show edit update destroy ]
 
   # GET /events or /events.json
@@ -8,6 +9,8 @@ class EventsController < ApplicationController
 
   # GET /events/1 or /events/1.json
   def show
+    @events = current_user.events.all
+    # @events = Event.all
   end
 
   # GET /events/new
@@ -60,7 +63,7 @@ class EventsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_event
-      @event = Event.find(params.expect(:id))
+      @event = current_user.events.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
