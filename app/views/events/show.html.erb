@@ -5,8 +5,19 @@
 <div id="events">
   <% @events.each do |event| %>
     <%= render event %>
-    <p>
-      <%= link_to "Show this event", event %>
-    </p>
+    
   <% end %>
+</div>
+
+
+<div>
+
+  <br>
+
+  <%= button_to "Destroy this event", @event, method: :delete %>
+</div>
+<div>
+  <br>
+  
+  <%= link_to "Back to events", events_path %>
 </div>

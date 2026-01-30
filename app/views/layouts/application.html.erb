@@ -26,6 +26,25 @@
   <body>
     <p class="notice"><%= notice %></p>
     <p class="alert"><%= alert %></p>
+
+    <header style="padding: 10px; background: #f8f9fa; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong>Private Events</strong>
+      </div>
+
+      <div>
+        <% if user_signed_in? %>
+          <span>Logged in as <strong><%= current_user.email %></strong></span>
+          
+          <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, style: "margin-left: 10px; color: red;" %>
+          
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, style: "margin-right: 10px;" %>
+          <%= link_to "Sign up", new_user_registration_path %>
+        <% end %>
+      </div>
+    </header>
+      
     <%= yield %>
   </body>
 </html>
