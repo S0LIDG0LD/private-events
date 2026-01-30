@@ -3,10 +3,10 @@
 <h1>Events created by <%= @current_user.email %></h1>
 
 <div id="events">
-  <% @events.each do |event| %>
-    <%= render event %>
+  
+    <%= render @event %>
     
-  <% end %>
+
 </div>
 
 

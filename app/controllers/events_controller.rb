@@ -9,7 +9,7 @@ class EventsController < ApplicationController
 
   # GET /events/1 or /events/1.json
   def show
-    @events = current_user.events.all
+    @event = current_user.events.find(params[:id])
     # @events = Event.all
   end
 
