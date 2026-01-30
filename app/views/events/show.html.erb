@@ -19,16 +19,37 @@
                 params: { attendance: { attendee_id: current_user.id } }, 
                 method: :post %>
 <% end %>
+<br>
 
+
+<% if @event.attendees.any? %>
+  <h3>Attendees:</h2>
+  <ul>
+    <% @event.attendees.each do |attendee| %>
+      <li><%= attendee.email %></li>
+    <% end %>
+  </ul>
+<% end %>
 
 <div>
-
   <br>
-
-  <%= button_to "Destroy this event", @event, method: :delete %>
-</div>
-<div>
+  <br>
+  <br>
+  <br>
   <br>
   
   <%= link_to "Back to events", events_path %>
+</div>
+<br>
+
+
+<div>
+
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+
+  <%= button_to "Destroy this event", @event, method: :delete %>
 </div>
