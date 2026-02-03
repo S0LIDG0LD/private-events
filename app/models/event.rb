@@ -5,4 +5,15 @@ class Event < ApplicationRecord
   has_many :attendances, foreign_key: "attended_event_id", class_name: "Attendance", dependent: :destroy
   has_many :attendees, through: :attendances, foreign_key: "attendee_id", class_name: "User", dependent: :destroy  
 
+  # scope :past, -> { where date < now }
+  # scope :future, -> { where date >= now }
+  
+  def self.past
+    where("date < ?", Time.now)
+  end
+
+  def self.future
+    where("date >= ?", Time.now)
+  end 
+
 end
