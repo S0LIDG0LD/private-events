@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   
   resources :events, only: [:index, :show, :create, :new] do
     resources :attendances, only: [:create]
+    resources :event_invitations, only: [:create]
   end
 
   # This adds the profile page route: /users/:id
