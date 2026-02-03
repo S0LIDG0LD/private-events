@@ -4,10 +4,10 @@ class EventsController < ApplicationController
 
   # GET /events or /events.json
   def index
-    @public_events = Event.public_events
+    @events = Event.public_events
 
     if user_signed_in?
-      @events = @public_events.or(current_user.events.private_events)  
+      @events = @events.or(current_user.events.private_events)  
     end
 
     @future_events = @events.future.order(date: :asc)
@@ -17,7 +17,19 @@ class EventsController < ApplicationController
   # GET /events/1 or /events/1.json
   def show
     @event = Event.find(params[:id])
-    # @events = Event.all
+
+    if @event.private?
+      unless user_signed_in?
+        flash[:alert] = "You must sign in to view this private event"
+        redirect_to new_user_session_path
+        return
+      end
+
+      unless @event.creator == current_user || @event.attendees.exists?(current_user.id)
+        flash[:alert] = "You do not have permission to view this private event"
+        redirect_to root_path
+      end
+    end
   end
 
   # GET /events/new
