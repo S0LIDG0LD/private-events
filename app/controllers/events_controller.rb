@@ -4,9 +4,14 @@ class EventsController < ApplicationController
 
   # GET /events or /events.json
   def index
-    @events = Event.all
-    @future_events = Event.future
-    @past_events = Event.past
+    @public_events = Event.public_events
+
+    if user_signed_in?
+      @events = @public_events.or(current_user.events.private_events)  
+    end
+
+    @future_events = @events.future.order(date: :asc)
+    @past_events = @events.past.order(date: :desc)
   end
 
   # GET /events/1 or /events/1.json
@@ -72,6 +77,6 @@ class EventsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def event_params
-      params.expect(event: [ :name, :location, :date ])
+      params.expect(event: [ :name, :location, :date, :private ])
     end
 end

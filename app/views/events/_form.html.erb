@@ -16,6 +16,12 @@
     <%= form.text_field :name %>
   </div>
 
+  <div class="field">
+    <%= form.check_box :private %>
+    <%= form.label :private, "Check to make the event Private" %>
+    
+  </div>
+
   <div>
     <%= form.label :location, style: "display: block" %>
     <%= form.text_field :location %>

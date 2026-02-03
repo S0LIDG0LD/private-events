@@ -7,6 +7,8 @@ class Event < ApplicationRecord
 
   scope :past, -> { where "date < ?", Time.now }
   scope :future, -> { where "date >= ?", Time.now }
+  scope :public_events, -> { where "private = ?", false }
+  scope :private_events, -> { where "private = ?", true }
   
   # def self.past
   #   where("date < ?", Time.now)

@@ -1,8 +1,12 @@
 <div id="<%= dom_id event %>">
-  <div>
+  
+  <h3>
     <strong>Name:</strong>
     <%= event.name %>
-  </div>
+    <% if event.private? %>
+      <span style="font-size: 0.6em; background: #333; color: white; padding: 2px 6px; border-radius: 4px;">PRIVATE</span>
+    <% end %>
+  </h3>
 
   <div>
     <strong>Location:</strong>
