@@ -1,5 +1,5 @@
 class EventsController < ApplicationController
-  before_action :authenticate_user!, only: %i[ show new create edit update destroy ] # This forces a redirect to login if not signed in
+  before_action :authenticate_user!, except: %i[ index show ] # This forces a redirect to login if not signed in
   before_action :set_event, only: %i[ edit update destroy ]
 
   # GET /events or /events.json
@@ -28,6 +28,7 @@ class EventsController < ApplicationController
       unless @event.creator == current_user || @event.attendees.exists?(current_user.id)
         flash[:alert] = "You do not have permission to view this private event"
         redirect_to root_path
+        return
       end
     end
   end

@@ -4,21 +4,24 @@
   
     <%= render @event %>
     
-
 </div>
 <br>
 
-<% if @event.attendees.include?(current_user) %>
-  <div class="status-badge">
-    <span>✅ You are on the guest list!</span>
-  </div>
+<% if user_signed_in? %>
+  <% if @event.attendees.include?(current_user) %>
+    <div class="status-badge">
+      <span>✅ You are on the guest list!</span>
+    </div>
+  <% else %>
+    <%= button_to "Attend this event", event_attendances_path(@event), 
+                  params: { attendance: { attendee_id: current_user.id } }, 
+                  method: :post %>
+  <% end %>
 <% else %>
-  <%= button_to "Attend this event", event_attendances_path(@event), 
-                params: { attendance: { attendee_id: current_user.id } }, 
-                method: :post %>
+  <p><em><%= link_to "Sign in", new_user_session_path %> to attend this event.</em></p>
 <% end %>
+  
 <br>
-
 
 <% if @event.attendees.any? %>
   <h3>Attendees:</h2>
