@@ -32,6 +32,34 @@
   </ul>
 <% end %>
 
+<% if @event.creator == current_user %>
+  <div style="border: 1px solid #ccc; padding: 15px; margin-top: 20px;">
+    <h3>Invite a User</h3>
+
+    <%# Filer users: all minus creator or already invited or already attending%>
+    <% users_to_invite = User.where.not(id: @event.attendees.pluck(:id) + @event.invited_users.pluck(:id) + [current_user.id]) %>
+
+    <% if users_to_invite.any? %>
+      <%= form_with url: event_event_invitations_path(@event), method: :post do |form| %>
+        <div class="field">
+          <%= form.label :invitee_id, "Select User:" %>
+          <%= form.collection_select :invitee_id, users_to_invite, :id, :email, prompt: "Choose a user..." %>
+        </div>
+          <%= form.submit "Send Invitation" %>
+      <% end %> 
+    <% else %>
+      <p><em>All users have been invited or are already attending!</em></p>
+    <% end %>
+  </div>
+
+  <h4>Pending Invitations:</h4>
+  <ul>
+    <% @event.invited_users.each do |user| %>
+      <li><%= user.email %> (Pending)</li>
+    <% end %>
+  </ul>
+<% end %>
+
 <div>
   <br>
   
