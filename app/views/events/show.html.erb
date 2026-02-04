@@ -67,8 +67,11 @@
 </div>
 <br>
 
-<div>
   <br>
 
-  <%= button_to "Destroy this event", @event, method: :delete %>
-</div>
+<% if @event.creator == current_user %>  
+  <div class="admin-actions">
+    <%= link_to "Edit this event", edit_event_path(@event) %>
+    <%= button_to "Destroy this event", @event, method: :delete %>
+  </div>
+<% end %>
