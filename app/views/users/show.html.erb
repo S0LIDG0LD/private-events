@@ -26,6 +26,26 @@
   <% end %>
 
   <hr>
+  <h2>My Invitations</h2>
+  <% if @user == current_user && @invited_events.any? %>
+    <ul>
+      <%  @invited_events.each do |event| %>
+        <li>
+          <strong><%= link_to event.name, event %></strong>
+          ( <%= event.date.strftime("%B %d") %> )
+
+          <%= button_to "Accept & Join", event_attendances_path(event),
+          method: :post,
+          style: "display: inline;" %>
+
+        </li>
+      <% end %>
+    </ul>
+  <% elsif @user == current_user %>
+    <p>No pending invitations.</p>
+  <% end%>
+
+  <hr>
 
   <h2>Events attended in the past</h2>
   <%# Filter events where the date has already passed %>

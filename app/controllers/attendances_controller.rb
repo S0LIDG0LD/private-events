@@ -6,12 +6,23 @@ class AttendancesController < ApplicationController
     @event = Event.find(params[:event_id])
 
     # 2. Build the comment associated with the Post
-    @attendance = @event.attendances.build(attendance_params)
+    # @attendance = @event.attendances.build(attendance_params)
+
+    # NEW: Instead of using attendance_params, explicitly set the attendee
+    @attendance = @event.attendances.build(attendee: current_user)
 
     if @attendance.save
-      redirect_to events_path, notice: "Attendance added!"
+      # redirect_to events_path, notice: "Attendance added!"
+      
+      # NEW: Clean up the invitation since they are now attending
+      EventInvitation.find_by(event: @event, invitee: current_user)&.destroy
+
+      redirect_to @event, notice: "You are now on the guest list!"
     else
-      redirect_to events_path, alert: "Attendance could not be added."
+      # redirect_to events_path, alert: "Attendance could not be added."
+      
+      # PRO TIP: Show the actual error message (e.g., "Attendee is already attending")
+      redirect_to @event, alert: @attendance.errors.full_messages.to_sentence
     end
   end
 
