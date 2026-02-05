@@ -26,6 +26,20 @@ class AttendancesController < ApplicationController
     end
   end
 
+  def destroy
+    @attendance = current_user.attendances.find(params[:id])
+    @event = @attendance.attended_event
+
+    @attendance.destroy
+
+    if @event.private? && @event.creator != current_user
+      redirect_to events_path, notice: "You are no longer attending this event!"
+    else
+      # redirect_to events_path, notice: "Attendance removed!
+      redirect_to @event, notice: "You are no longer on attending this event!"
+    end
+  end
+
   private
 
   def attendance_params

@@ -11,6 +11,17 @@
   <% if @event.attendees.include?(current_user) %>
     <div class="status-badge">
       <span>✅ You are on the guest list!</span>
+
+      <%# 1. DEFINE THE VARIABLE HERE %>
+      <% attendance = @event.attendances.find_by(attendee: current_user) %>
+
+      <%# 2. USE THE VARIABLE HERE (and use singular 'attendance_path') %>
+      <%# Stop attending button  %>
+      <%= button_to "Stop attending", attendance_path(attendance),
+                    method: :delete,
+                    data: { confirm: "Are you sure you want to stop attending this event?" },
+                    class: "button-danger",
+                    style: "display: inline;"  %>
     </div>
   <% else %>
     <%= button_to "Attend this event", event_attendances_path(@event), 

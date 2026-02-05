@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   devise_for :users
   
   resources :events do
-    resources :attendances, only: [:create]
+    resources :attendances, only: [:create, :destroy], shallow: true
     resources :event_invitations, only: [:create]
   end
 
