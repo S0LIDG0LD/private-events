@@ -13,14 +13,14 @@ class AttendancesController < ApplicationController
 
     if @attendance.save
       # redirect_to events_path, notice: "Attendance added!"
-      
+
       # NEW: Clean up the invitation since they are now attending
       EventInvitation.find_by(event: @event, invitee: current_user)&.destroy
 
       redirect_to @event, notice: "You are now on the guest list!"
     else
       # redirect_to events_path, alert: "Attendance could not be added."
-      
+
       # PRO TIP: Show the actual error message (e.g., "Attendee is already attending")
       redirect_to @event, alert: @attendance.errors.full_messages.to_sentence
     end

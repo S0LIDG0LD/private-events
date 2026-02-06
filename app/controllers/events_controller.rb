@@ -8,7 +8,7 @@ class EventsController < ApplicationController
 
     if user_signed_in?
       @events = @events.or(current_user.events.private_events)
-                       .or(Event.where(id: current_user.invited_events.ids)) 
+                       .or(Event.where(id: current_user.invited_events.ids))
     end
 
     @future_events = @events.future.order(date: :asc)
@@ -26,13 +26,13 @@ class EventsController < ApplicationController
         return
       end
 
-      unless @event.creator == current_user || 
+      unless @event.creator == current_user ||
              @event.attendees.exists?(current_user.id) ||
              @event.invited_users.exists?(current_user.id)
-      
+
         flash[:alert] = "You do not have permission to view this private event"
         redirect_to root_path
-        return
+        nil
       end
     end
   end

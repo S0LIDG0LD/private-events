@@ -1,13 +1,13 @@
 Rails.application.routes.draw do
   devise_for :users
-  
+
   resources :events do
-    resources :attendances, only: [:create, :destroy], shallow: true
-    resources :event_invitations, only: [:create]
+    resources :attendances, only: [ :create, :destroy ], shallow: true
+    resources :event_invitations, only: [ :create ]
   end
 
   # This adds the profile page route: /users/:id
-  resources :users, only: [:show]
+  resources :users, only: [ :show ]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
